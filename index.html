@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geospatial Image Viewer</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Geospatial Image Viewer</h1>
+            <div class="controls">
+                <input type="file" id="fileInput" accept=".tif,.tiff,.jpg,.jpeg,.png,.kml,.kmz,.geojson" multiple>
+                <button id="loadBtn">Load Images</button>
+                <button id="clearBtn">Clear All</button>
+            </div>
+        </header>
+        
+        <main>
+            <div class="sidebar">
+                <div class="panel">
+                    <h3>Layers</h3>
+                    <div id="layersList"></div>
+                </div>
+                
+                <div class="panel">
+                    <h3>Image Processing</h3>
+                    <div class="processing-controls">
+                        <label>Brightness: <input type="range" id="brightness" min="0" max="200" value="100"></label>
+                        <label>Contrast: <input type="range" id="contrast" min="0" max="200" value="100"></label>
+                        <label>Saturation: <input type="range" id="saturation" min="0" max="200" value="100"></label>
+                        <button id="resetFilters">Reset Filters</button>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3>Analysis Tools</h3>
+                    <div class="analysis-tools">
+                        <button id="measureTool">Measure Distance</button>
+                        <button id="areaTool">Measure Area</button>
+                        <button id="exportBtn">Export View</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <div id="map"></div>
+                <div class="map-info">
+                    <div id="coordinates">Lat: 0, Lng: 0</div>
+                    <div id="zoom">Zoom: 1</div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/georaster@1.6.0/dist/georaster.browser.bundle.min.js"></script>
+    <script src="https://unpkg.com/georaster-layer-for-leaflet@3.10.0/dist/georaster-layer-for-leaflet.min.js"></script>
+    <script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
